@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A heartfelt Promise Day message — my promises to you, forever and always.">
+    <title>🤞 My Promises To You — Happy Promise Day 🤞</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ============= RESET & ROOT ============= */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-bg: #0a1a1a;
+            --emerald: #0d6b4e;
+            --emerald-deep: #064e3b;
+            --teal: #14b8a6;
+            --teal-glow: rgba(20, 184, 166, 0.4);
+            --gold: #d4a843;
+            --gold-bright: #f0c75e;
+            --gold-dim: rgba(212, 168, 67, 0.15);
+            --cream: #fdf6e3;
+            --parchment: #f5ecd7;
+            --warm-white: #faf7f0;
+            --text-dark: #1a2e2e;
+            --text-cream: #fdf6e3;
+            --ruby: #c0392b;
+            --shadow-gold: rgba(212, 168, 67, 0.3);
+            --shadow-dark: rgba(0, 0, 0, 0.4);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-cream);
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* ============= PRELOADER ============= */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: radial-gradient(ellipse at center, #0d3d30 0%, #0a1a1a 70%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-seal {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--gold-bright), var(--gold), #8b6914);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 0 40px var(--shadow-gold), 0 0 80px rgba(212, 168, 67, 0.15);
+            animation: sealPulse 1.5s ease-in-out infinite;
+        }
+
+        .preloader-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.6rem;
+            color: var(--gold);
+            margin-top: 25px;
+            animation: textBreath 2s ease-in-out infinite;
+        }
+
+        @keyframes sealPulse {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+                box-shadow: 0 0 40px var(--shadow-gold);
+            }
+
+            50% {
+                transform: scale(1.08) rotate(5deg);
+                box-shadow: 0 0 60px var(--shadow-gold), 0 0 100px rgba(20, 184, 166, 0.2);
+            }
+        }
+
+        @keyframes textBreath {
+
+            0%,
+            100% {
+                opacity: 0.6;
+                letter-spacing: 1px;
+            }
+
+            50% {
+                opacity: 1;
+                letter-spacing: 3px;
+            }
+        }
+
+        /* ============= FIREFLY PARTICLES ============= */
+        .fireflies {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .firefly {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--gold-bright);
+            box-shadow: 0 0 6px var(--gold), 0 0 15px var(--gold-bright);
+            opacity: 0;
+            animation: fireflyFloat linear infinite;
+        }
+
+        @keyframes fireflyFloat {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) scale(0.5);
+            }
+
+            15% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.6;
+            }
+
+            85% {
+                opacity: 0.8;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(var(--fx), var(--fy)) scale(1);
+            }
+        }
+
+        /* ============= GOLD DUST CURSOR ============= */
+        .gold-dust {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--gold-bright);
+            box-shadow: 0 0 4px var(--gold), 0 0 10px rgba(240, 199, 94, 0.5);
+            animation: dustFade 0.7s ease-out forwards;
+        }
+
+        @keyframes dustFade {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(0) translateY(-20px);
+                opacity: 0;
+            }
+        }
+
+        /* ============= MUSIC TOGGLE ============= */
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            background: rgba(10, 26, 26, 0.85);
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--shadow-gold);
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+            background: rgba(212, 168, 67, 0.2);
+            box-shadow: 0 0 25px var(--shadow-gold);
+        }
+
+        .music-bars {
+            display: flex;
+            gap: 3px;
+            align-items: flex-end;
+            height: 20px;
+        }
+
+        .music-bars span {
+            display: block;
+            width: 3px;
+            background: var(--gold);
+            border-radius: 2px;
+            animation: musicBar 0.8s ease-in-out infinite alternate;
+        }
+
+        .music-bars span:nth-child(1) {
+            height: 8px;
+            animation-delay: 0s;
+        }
+
+        .music-bars span:nth-child(2) {
+            height: 14px;
+            animation-delay: 0.2s;
+        }
+
+        .music-bars span:nth-child(3) {
+            height: 10px;
+            animation-delay: 0.4s;
+        }
+
+        .music-bars span:nth-child(4) {
+            height: 16px;
+            animation-delay: 0.1s;
+        }
+
+        .music-bars.paused span {
+            animation-play-state: paused;
+            height: 4px !important;
+        }
+
+        @keyframes musicBar {
+            to {
+                height: 20px;
+            }
+        }
+
+        /* ============= SIDEBAR NAVIGATION ============= */
+        .side-nav {
+            position: fixed;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .side-nav a {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            background: transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .side-nav a.active,
+        .side-nav a:hover {
+            background: var(--gold);
+            box-shadow: 0 0 12px var(--shadow-gold);
+            transform: scale(1.3);
+        }
+
+        .side-nav a .tooltip {
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(10, 26, 26, 0.9);
+            color: var(--gold);
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid var(--gold-dim);
+        }
+
+        .side-nav a:hover .tooltip {
+            opacity: 1;
+        }
+
+        /* ============= HERO SECTION ============= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            background: radial-gradient(ellipse at 50% 30%, #0d3d30 0%, #0a1a1a 60%);
+            padding: 80px 20px 40px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4a843' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            z-index: -1;
+        }
+
+        .wax-seal {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #e8b84b, var(--gold), #8b6914, #5a4510);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin-bottom: 35px;
+            box-shadow:
+                0 0 0 4px rgba(212, 168, 67, 0.3),
+                0 0 40px rgba(212, 168, 67, 0.2),
+                inset 0 -3px 8px rgba(0, 0, 0, 0.3),
+                inset 0 3px 8px rgba(255, 255, 255, 0.15);
+            animation: sealFloat 4s ease-in-out infinite;
+            position: relative;
+        }
+
+        .wax-seal::after {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+        }
+
+        @keyframes sealFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-12px) rotate(3deg);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: var(--gold-bright);
+            line-height: 1.2;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 30px rgba(212, 168, 67, 0.3);
+            animation: titleReveal 1.5s ease-out;
+        }
+
+        @keyframes titleReveal {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+                letter-spacing: -2px;
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                letter-spacing: 0;
+            }
+        }
+
+        .hero .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            color: var(--teal);
+            opacity: 0.9;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .hero .date-ribbon {
+            display: inline-block;
+            margin: 20px 0 35px;
+            padding: 10px 40px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--dark-bg);
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            clip-path: polygon(8% 0%, 92% 0%, 100% 50%, 92% 100%, 8% 100%, 0% 50%);
+            box-shadow: 0 4px 20px var(--shadow-gold);
+        }
+
+        .scroll-arrow {
+            margin-top: 35px;
+            animation: arrowPulse 2s ease-in-out infinite;
+        }
+
+        .scroll-arrow svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--gold);
+            opacity: 0.6;
+        }
+
+        @keyframes arrowPulse {
+
+            0%,
+            100% {
+                transform: translateY(0);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: translateY(14px);
+                opacity: 1;
+            }
+        }
+
+        /* ============= SECTIONS COMMON ============= */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 100px 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            color: var(--gold-bright);
+            margin-bottom: 12px;
+        }
+
+        .section-header .ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .section-header .ornament .line {
+            width: 70px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+        }
+
+        .section-header .ornament .diamond {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            transform: rotate(45deg);
+        }
+
+        /* Reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============= LOVE LETTER SECTION ============= */
+        .letter-section {
+            background: linear-gradient(180deg, var(--dark-bg) 0%, #0d2b24 100%);
+        }
+
+        .letter-scroll {
+            max-width: 700px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, var(--parchment), var(--cream), #ede3cc);
+            border-radius: 4px;
+            padding: 55px 50px;
+            position: relative;
+            color: var(--text-dark);
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(212, 168, 67, 0.2),
+                inset 0 0 80px rgba(212, 168, 67, 0.05);
+        }
+
+        .letter-scroll::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold), var(--emerald), var(--gold));
+        }
+
+        .letter-scroll::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold), var(--emerald), var(--gold));
+        }
+
+        .letter-scroll .seal-stamp {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 40%, var(--ruby), #8b1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            box-shadow: inset 0 -2px 5px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);
+            opacity: 0.85;
+        }
+
+        .letter-scroll p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            line-height: 2.1;
+            color: #3d3226;
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        .letter-scroll .sign-off {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: var(--emerald-deep);
+            text-align: right;
+            margin-top: 35px;
+            text-indent: 0;
+        }
+
+        /* ============= TIMELINE PROMISES ============= */
+        .promises-section {
+            background: radial-gradient(ellipse at center, #0d2b24 0%, var(--dark-bg) 70%);
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            padding-left: 60px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 25px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--gold), var(--teal), var(--gold), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            padding: 30px 35px;
+            background: linear-gradient(135deg, rgba(13, 43, 36, 0.8), rgba(10, 26, 26, 0.9));
+            border: 1px solid rgba(212, 168, 67, 0.12);
+            border-radius: 12px;
+            backdrop-filter: blur(8px);
+            transition: all 0.4s ease;
+        }
+
+        .timeline-item:hover {
+            border-color: rgba(212, 168, 67, 0.35);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3), 0 0 20px rgba(212, 168, 67, 0.08);
+            transform: translateX(8px);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -42px;
+            top: 35px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 15px var(--shadow-gold);
+            border: 3px solid var(--dark-bg);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 42px;
+            width: 26px;
+            height: 2px;
+            background: linear-gradient(to right, var(--gold), transparent);
+        }
+
+        .timeline-item .promise-num {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--dark-bg);
+            background: var(--gold);
+            padding: 3px 14px;
+            border-radius: 20px;
+        }
+
+        .timeline-item .promise-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            display: inline-block;
+            transition: transform 0.4s ease;
+        }
+
+        .timeline-item:hover .promise-icon {
+            transform: scale(1.15) rotate(-5deg);
+        }
+
+        .timeline-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            margin-bottom: 10px;
+        }
+
+        .timeline-item p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.88rem;
+            line-height: 1.8;
+            color: rgba(253, 246, 227, 0.7);
+            font-weight: 300;
+        }
+
+        /* ============= OATH SECTION ============= */
+        .oath-section {
+            background: linear-gradient(135deg, #0d2b24, #0a1a1a, #0d2b24);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .oath-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(20, 184, 166, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(212, 168, 67, 0.05) 0%, transparent 50%);
+        }
+
+        .oath-section .section-header h2 {
+            color: var(--teal);
+        }
+
+        .oath-container {
+            max-width: 750px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .oath-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 22px 0;
+            border-bottom: 1px solid rgba(20, 184, 166, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .oath-item:hover {
+            padding-left: 15px;
+            border-bottom-color: rgba(20, 184, 166, 0.3);
+        }
+
+        .oath-item .oath-marker {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            margin-top: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .oath-item:hover .oath-marker {
+            background: rgba(20, 184, 166, 0.15);
+            box-shadow: 0 0 15px rgba(20, 184, 166, 0.2);
+        }
+
+        .oath-item .oath-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: rgba(253, 246, 227, 0.85);
+            font-weight: 400;
+        }
+
+        /* ============= PILLARS OF PROMISE ============= */
+        .pillars-section {
+            background: linear-gradient(180deg, var(--dark-bg) 0%, #0d2b24 50%, var(--dark-bg) 100%);
+        }
+
+        .pillars-row {
+            max-width: 950px;
+            margin: 0 auto;
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .pillar {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            padding: 45px 30px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(13, 43, 36, 0.6), rgba(10, 26, 26, 0.8));
+            border: 1px solid rgba(212, 168, 67, 0.1);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .pillar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .pillar:hover::before {
+            opacity: 1;
+        }
+
+        .pillar:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 168, 67, 0.3);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(212, 168, 67, 0.06);
+        }
+
+        .pillar .pillar-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .pillar:hover .pillar-icon {
+            transform: scale(1.15);
+        }
+
+        .pillar h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: var(--gold-bright);
+            margin-bottom: 12px;
+        }
+
+        .pillar p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            color: rgba(253, 246, 227, 0.6);
+            font-weight: 300;
+        }
+
+        /* ============= COUNTDOWN ============= */
+        .countdown-section {
+            background: radial-gradient(ellipse at 50% 80%, #0d3d30, var(--dark-bg));
+            text-align: center;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cd-box {
+            min-width: 110px;
+            padding: 28px 20px;
+            background: linear-gradient(145deg, rgba(13, 43, 36, 0.7), rgba(10, 26, 26, 0.9));
+            border: 1px solid rgba(212, 168, 67, 0.15);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cd-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .cd-box:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 168, 67, 0.35);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .cd-box .num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            line-height: 1;
+        }
+
+        .cd-box .lbl {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-top: 10px;
+        }
+
+        .cd-message {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: var(--teal);
+            margin-top: 35px;
+        }
+
+        /* ============= FINAL SECTION ============= */
+        .final-section {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(ellipse at 50% 40%, #0d3d30 0%, var(--dark-bg) 60%);
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .final-section .final-seal {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, var(--gold-bright), var(--gold), #8b6914);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 35px;
+            box-shadow: 0 0 40px var(--shadow-gold);
+            animation: sealPulse 2s ease-in-out infinite;
+        }
+
+        .final-section h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.2rem, 6vw, 4.2rem);
+            color: var(--gold-bright);
+            margin-bottom: 25px;
+            text-shadow: 0 2px 20px rgba(212, 168, 67, 0.3);
+        }
+
+        .final-section p {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: rgba(253, 246, 227, 0.85);
+            max-width: 600px;
+            line-height: 2;
+        }
+
+        .promise-btn {
+            display: inline-block;
+            margin-top: 45px;
+            padding: 16px 45px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.4rem;
+            color: var(--dark-bg);
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 30px var(--shadow-gold);
+            transition: all 0.4s ease;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promise-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .promise-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 50px var(--shadow-gold);
+        }
+
+        .promise-btn:hover::after {
+            transform: translateX(100%);
+        }
+
+        /* ============= BURST ANIMATION ============= */
+        .gold-burst {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            font-size: 1.3rem;
+            animation: burstOut 1s ease-out forwards;
+        }
+
+        @keyframes burstOut {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--bx), var(--by)) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        /* ============= ENVELOPE ANIMATION ============= */
+        .envelope-open {
+            animation: envelopePop 0.6s ease-out;
+        }
+
+        @keyframes envelopePop {
+            0% {
+                transform: scale(0.5) rotate(-10deg);
+                opacity: 0;
+            }
+
+            60% {
+                transform: scale(1.1) rotate(3deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        /* ============= FOOTER ============= */
+        footer {
+            background: #060f0f;
+            text-align: center;
+            padding: 35px 20px;
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid rgba(212, 168, 67, 0.1);
+        }
+
+        footer p {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.2rem;
+            color: var(--gold);
+        }
+
+        footer .footer-ornament {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        footer .footer-ornament .line {
+            width: 40px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+        }
+
+        footer .footer-ornament span {
+            color: var(--gold);
+            font-size: 0.8rem;
+        }
+
+        /* ============= RESPONSIVE ============= */
+        @media (max-width: 768px) {
+            .side-nav {
+                display: none;
+            }
+
+            /* Show minimal top nav on mobile */
+            .mobile-nav {
+                display: flex !important;
+            }
+
+            .letter-scroll {
+                padding: 40px 28px;
+            }
+
+            .letter-scroll p {
+                font-size: 1.05rem;
+                text-indent: 20px;
+            }
+
+            .timeline {
+                padding-left: 45px;
+            }
+
+            .timeline::before {
+                left: 15px;
+            }
+
+            .timeline-item::before {
+                left: -37px;
+            }
+
+            .timeline-item::after {
+                left: -21px;
+                width: 21px;
+            }
+
+            .cd-box {
+                min-width: 90px;
+                padding: 20px 15px;
+            }
+
+            .cd-box .num {
+                font-size: 2.2rem;
+            }
+
+            .music-toggle {
+                width: 42px;
+                height: 42px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .timeline {
+                padding-left: 35px;
+            }
+
+            .pillar {
+                min-width: 100%;
+            }
+
+            .countdown {
+                gap: 10px;
+            }
+
+            .cd-box {
+                min-width: 70px;
+            }
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            padding: 12px 15px;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            background: rgba(10, 26, 26, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 168, 67, 0.1);
+        }
+
+        .mobile-nav a {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--gold);
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 4px 8px;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-nav a:hover {
+            color: var(--teal);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="preloader-seal">🤞</div>
+        <p class="preloader-text">Sealing our promises...</p>
+    </div>
+
+    <!-- FIREFLY PARTICLES -->
+    <div class="fireflies" id="fireflies"></div>
+
+    <!-- MUSIC TOGGLE -->
+    <button class="music-toggle" id="musicToggle" title="Toggle Music">
+        <div class="music-bars paused" id="musicBars">
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </button>
+
+    <!-- SIDE NAVIGATION (Desktop) -->
+    <nav class="side-nav" id="sideNav">
+        <a href="#home"><span class="tooltip">Home</span></a>
+        <a href="#letter"><span class="tooltip">Letter</span></a>
+        <a href="#promises"><span class="tooltip">Promises</span></a>
+        <a href="#oath"><span class="tooltip">My Oath</span></a>
+        <a href="#pillars"><span class="tooltip">Pillars</span></a>
+        <a href="#countdown"><span class="tooltip">Countdown</span></a>
+        <a href="#forever"><span class="tooltip">Forever</span></a>
+    </nav>
+
+    <!-- MOBILE NAV -->
+    <nav class="mobile-nav">
+        <a href="#home">Home</a>
+        <a href="#letter">Letter</a>
+        <a href="#promises">Promises</a>
+        <a href="#oath">Oath</a>
+        <a href="#forever">Forever</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="wax-seal">🤞</div>
+        <h1>Happy Promise Day</h1>
+        <p class="subtitle">Every promise I make to you comes from the deepest corner of my heart.</p>
+        <span class="date-ribbon">💛 February 11 💛</span>
+        <div class="scroll-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12l7 7 7-7" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- LOVE LETTER -->
+    <section class="letter-section" id="letter">
+        <div class="section-header reveal">
+            <h2>A Letter of Promises</h2>
+            <div class="ornament">
+                <div class="line"></div>
+                <div class="diamond"></div>
+                <div class="line"></div>
+            </div>
+        </div>
+        <div class="letter-scroll reveal">
+            <div class="seal-stamp">💌</div>
+            <p>My Dearest,</p>
+            <p>Today is Promise Day — a day where words carry the weight of forever. So let me make you this promise: I
+                will love you not just when it's easy, but when it's hard. Not just on sunny days, but through every
+                storm that life throws our way.</p>
+            <p>I promise to be the person you can count on, the shoulder you can lean on, and the hand you can always
+                reach for. You are the most precious part of my life, and I will spend every day making sure you feel
+                it.</p>
+            <p>These aren't just words — they are the vows of my soul, written in the ink of a love that will never
+                fade. I promise you my today, my tomorrow, and every heartbeat in between.</p>
+            <p class="sign-off">With all my promises, forever yours 🤞💛</p>
+        </div>
+    </section>
+
+    <!-- PROMISES TIMELINE -->
+    <section class="promises-section" id="promises">
+        <div class="section-header reveal">
+            <h2>My Promises To You</h2>
+            <div class="ornament">
+                <div class="line"></div>
+                <div class="diamond"></div>
+                <div class="line"></div>
+            </div>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <span class="promise-num">Promise 01</span>
+                <span class="promise-icon">🌙</span>
+                <h3>To Always Be There</h3>
+                <p>No matter how late, no matter how far — I promise to always show up for you, in every way that
+                    matters.</p>
+            </div>
+            <div class="timeline-item reveal">
+                <span class="promise-num">Promise 02</span>
+                <span class="promise-icon">🤗</span>
+                <h3>To Love You Unconditionally</h3>
+                <p>On your best days and your worst, my love for you will never waver. I promise to love you without
+                    conditions.</p>
+            </div>
+            <div class="timeline-item reveal">
+                <span class="promise-num">Promise 03</span>
+                <span class="promise-icon">🛡️</span>
+                <h3>To Protect Your Heart</h3>
+                <p>I promise to guard your heart as if it were the most precious treasure in the universe — because it
+                    is.</p>
+            </div>
+            <div class="timeline-item reveal">
+                <span class="promise-num">Promise 04</span>
+                <span class="promise-icon">😂</span>
+                <h3>To Make You Smile</h3>
+                <p>I promise to be the reason behind your laughter, to turn your tears into joy, and to fill our days
+                    with happiness.</p>
+            </div>
+            <div class="timeline-item reveal">
+                <span class="promise-num">Promise 05</span>
+                <span class="promise-icon">👂</span>
+                <h3>To Always Listen</h3>
+                <p>I promise to hear not just your words, but the emotions behind them. Your voice will always be the
+                    most important sound to me.</p>
+            </div>
+            <div class="timeline-item reveal">
+                <span class="promise-num">Promise 06</span>
+                <span class="promise-icon">🌈</span>
+                <h3>To Build Our Dreams</h3>
+                <p>I promise to walk beside you as we chase our dreams together, celebrating every milestone along the
+                    way.</p>
+            </div>
+            <div class="timeline-item reveal">
+                <span class="promise-num">Promise 07</span>
+                <span class="promise-icon">💪</span>
+                <h3>To Be Your Strength</h3>
+                <p>When the world weighs you down, I promise to be the strength you lean on. We'll face everything
+                    together.</p>
+            </div>
+            <div class="timeline-item reveal">
+                <span class="promise-num">Promise 08</span>
+                <span class="promise-icon">♾️</span>
+                <h3>To Choose You Every Day</h3>
+                <p>I promise that each morning I wake up, I will choose you — again and again, without a single
+                    hesitation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SACRED OATH -->
+    <section class="oath-section" id="oath">
+        <div class="section-header reveal">
+            <h2>My Sacred Oath To You</h2>
+            <div class="ornament">
+                <div class="line"></div>
+                <div class="diamond"></div>
+                <div class="line"></div>
+            </div>
+        </div>
+        <div class="oath-container">
+            <div class="oath-item reveal">
+                <div class="oath-marker">💎</div>
+                <span class="oath-text">I swear to cherish every moment we share, whether big or small — each one is a
+                    diamond in the story of us.</span>
+            </div>
+            <div class="oath-item reveal">
+                <div class="oath-marker">🔥</div>
+                <span class="oath-text">I swear my love for you will burn brighter with every passing year, never
+                    dimming, never fading.</span>
+            </div>
+            <div class="oath-item reveal">
+                <div class="oath-marker">🏠</div>
+                <span class="oath-text">I swear to build a home with you that is filled with warmth, laughter, trust,
+                    and endless love.</span>
+            </div>
+            <div class="oath-item reveal">
+                <div class="oath-marker">🌊</div>
+                <span class="oath-text">I swear to navigate every tide of life with you — holding your hand through calm
+                    seas and raging storms alike.</span>
+            </div>
+            <div class="oath-item reveal">
+                <div class="oath-marker">🌻</div>
+                <span class="oath-text">I swear to nurture our love like the most beautiful garden — with patience,
+                    care, and unwavering devotion.</span>
+            </div>
+            <div class="oath-item reveal">
+                <div class="oath-marker">✨</div>
+                <span class="oath-text">I swear to never stop trying to make you feel like the most special person in
+                    the world — because you are.</span>
+            </div>
+            <div class="oath-item reveal">
+                <div class="oath-marker">🤝</div>
+                <span class="oath-text">I swear that these promises are not just for today — they are for every single
+                    day that follows, till the end of time.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PILLARS OF PROMISE -->
+    <section class="pillars-section" id="pillars">
+        <div class="section-header reveal">
+            <h2>What Promise Day Means To Us</h2>
+            <div class="ornament">
+                <div class="line"></div>
+                <div class="diamond"></div>
+                <div class="line"></div>
+            </div>
+        </div>
+        <div class="pillars-row">
+            <div class="pillar reveal">
+                <span class="pillar-icon">🤝</span>
+                <h3>Trust</h3>
+                <p>The foundation of every promise — knowing we can always count on each other, no matter what life
+                    brings.</p>
+            </div>
+            <div class="pillar reveal">
+                <span class="pillar-icon">💛</span>
+                <h3>Commitment</h3>
+                <p>Choosing each other every single day, through sunshine and storms, with unwavering devotion.</p>
+            </div>
+            <div class="pillar reveal">
+                <span class="pillar-icon">🌅</span>
+                <h3>Forever</h3>
+                <p>A love that stretches beyond time — promise day celebrates our eternal, unbreakable bond.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="countdown-section" id="countdown">
+        <div class="section-header reveal">
+            <h2>Promise Day Countdown</h2>
+            <div class="ornament">
+                <div class="line"></div>
+                <div class="diamond"></div>
+                <div class="line"></div>
+            </div>
+        </div>
+        <div class="countdown reveal" id="countdownTimer">
+            <div class="cd-box">
+                <div class="num" id="days">00</div>
+                <div class="lbl">Days</div>
+            </div>
+            <div class="cd-box">
+                <div class="num" id="hours">00</div>
+                <div class="lbl">Hours</div>
+            </div>
+            <div class="cd-box">
+                <div class="num" id="minutes">00</div>
+                <div class="lbl">Minutes</div>
+            </div>
+            <div class="cd-box">
+                <div class="num" id="seconds">00</div>
+                <div class="lbl">Seconds</div>
+            </div>
+        </div>
+        <p class="cd-message reveal" id="countdownMsg"></p>
+    </section>
+
+    <!-- FOREVER -->
+    <section class="final-section" id="forever">
+        <div class="final-seal">🤞</div>
+        <h2>My Promises Are Forever</h2>
+        <p>In this world where promises are broken so easily, I want you to know that mine are carved in stone. Every
+            word I've spoken, every vow I've made — they are unbreakable. You are my forever promise, my eternal love,
+            my everything. 💛🤞</p>
+        <button class="promise-btn" id="surpriseBtn">💌 Click For A Surprise</button>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Made with endless promises & love, just for you 💛</p>
+        <div class="footer-ornament">
+            <div class="line"></div>
+            <span>🤞 💛 🤞</span>
+            <div class="line"></div>
+        </div>
+    </footer>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="C:\Users\livem\Downloads\Tera Fitoor (PenduJatt.Com.Se).mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ============= PRELOADER =============
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 2400);
+        });
+
+        // ============= FIREFLY PARTICLES =============
+        const firefliesContainer = document.getElementById('fireflies');
+
+        function createFirefly() {
+            const ff = document.createElement('div');
+            ff.className = 'firefly';
+            const startX = Math.random() * window.innerWidth;
+            const startY = Math.random() * window.innerHeight;
+            ff.style.left = startX + 'px';
+            ff.style.top = startY + 'px';
+            ff.style.setProperty('--fx', (Math.random() - 0.5) * 300 + 'px');
+            ff.style.setProperty('--fy', (Math.random() - 0.5) * 300 + 'px');
+            ff.style.width = (2 + Math.random() * 4) + 'px';
+            ff.style.height = ff.style.width;
+            ff.style.animationDuration = (5 + Math.random() * 10) + 's';
+            ff.style.animationDelay = Math.random() * 5 + 's';
+
+            const colors = ['var(--gold-bright)', 'var(--teal)', 'var(--gold)'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            ff.style.background = color;
+            ff.style.boxShadow = `0 0 6px ${color}, 0 0 15px ${color}`;
+
+            firefliesContainer.appendChild(ff);
+            setTimeout(() => ff.remove(), 16000);
+        }
+
+        setInterval(createFirefly, 600);
+
+        // ============= GOLD DUST CURSOR =============
+        let dustThrottle = 0;
+        document.addEventListener('mousemove', (e) => {
+            if (Date.now() - dustThrottle < 90) return;
+            dustThrottle = Date.now();
+            const dust = document.createElement('div');
+            dust.className = 'gold-dust';
+            dust.style.left = (e.clientX + (Math.random() - 0.5) * 10) + 'px';
+            dust.style.top = (e.clientY + (Math.random() - 0.5) * 10) + 'px';
+            document.body.appendChild(dust);
+            setTimeout(() => dust.remove(), 700);
+        });
+
+        // ============= SCROLL REVEAL =============
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ============= SIDE NAV ACTIVE STATE =============
+        const sections = document.querySelectorAll('section[id]');
+        const sideNavLinks = document.querySelectorAll('.side-nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(sec => {
+                const top = sec.offsetTop - 150;
+                if (scrollY >= top) current = sec.getAttribute('id');
+            });
+
+            sideNavLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ============= COUNTDOWN =============
+        function updateCountdown() {
+            const now = new Date();
+            let promiseDay = new Date(now.getFullYear(), 1, 11);
+
+            if (now > promiseDay) {
+                if (now.getMonth() === 1 && now.getDate() === 11) {
+                    document.getElementById('days').textContent = '🎉';
+                    document.getElementById('hours').textContent = '💛';
+                    document.getElementById('minutes').textContent = '🤞';
+                    document.getElementById('seconds').textContent = '💫';
+                    document.getElementById('countdownMsg').textContent = "Happy Promise Day, my love! 🎉💛 Today our promises come alive!";
+                    return;
+                }
+                promiseDay = new Date(now.getFullYear() + 1, 1, 11);
+            }
+
+            const diff = promiseDay - now;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+            if (days <= 3) {
+                document.getElementById('countdownMsg').textContent = "Promise Day is almost here! My heart is ready to promise you forever! 💛";
+            } else {
+                document.getElementById('countdownMsg').textContent = "Counting every moment until I can renew my promises to you... 🤞";
+            }
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ============= SURPRISE BUTTON =============
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        let surpriseCount = 0;
+        const surpriseMessages = [
+            "I promise to love you more than yesterday! 💛",
+            "I promise to always hold your hand! 🤝",
+            "I promise my heart belongs only to you! 💗",
+            "I promise to be your safe place forever! 🏠",
+            "I promise every sunrise is brighter with you! 🌅",
+            "I promise to fight for us, always! 💪",
+            "I promise you're the last thing I'll ever need! ✨",
+            "I promise to grow old laughing with you! 😂💛",
+            "I promise to kiss your forehead every night! 😘",
+            "I promise to make every day feel special! 🌟",
+        ];
+
+        const burstSymbols = ['✦', '✧', '⋆', '💛', '🤞', '✨'];
+
+        surpriseBtn.addEventListener('click', (e) => {
+            // Create gold burst particles
+            for (let i = 0; i < 15; i++) {
+                const burst = document.createElement('div');
+                burst.className = 'gold-burst';
+                burst.textContent = burstSymbols[Math.floor(Math.random() * burstSymbols.length)];
+                const rect = surpriseBtn.getBoundingClientRect();
+                burst.style.left = (rect.left + Math.random() * rect.width) + 'px';
+                burst.style.top = rect.top + 'px';
+                const angle = (Math.random() * Math.PI * 2);
+                const distance = 80 + Math.random() * 120;
+                burst.style.setProperty('--bx', Math.cos(angle) * distance + 'px');
+                burst.style.setProperty('--by', Math.sin(angle) * distance - 60 + 'px');
+                burst.style.animationDuration = (0.7 + Math.random() * 0.6) + 's';
+                document.body.appendChild(burst);
+                setTimeout(() => burst.remove(), 1200);
+            }
+
+            const msg = surpriseMessages[surpriseCount % surpriseMessages.length];
+            surpriseBtn.textContent = msg;
+            surpriseBtn.classList.add('envelope-open');
+            surpriseCount++;
+
+            setTimeout(() => {
+                surpriseBtn.textContent = '💌 Click For Another Promise';
+                surpriseBtn.classList.remove('envelope-open');
+            }, 2500);
+        });
+
+        // ============= MUSIC TOGGLE =============
+        const musicToggle = document.getElementById('musicToggle');
+        const musicBars = document.getElementById('musicBars');
+        const bgMusic = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        musicToggle.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicBars.classList.add('paused');
+            } else {
+                bgMusic.play().catch(() => { });
+                musicBars.classList.remove('paused');
+            }
+            isPlaying = !isPlaying;
+        });
+    </script>
+</body>
+
+</html>
